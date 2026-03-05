@@ -1,0 +1,92 @@
+/* Apply common styles for all crop containers */
+.crop-container,
+.crop-container1,
+.crop-container2 {
+    width: 500px;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 10px;
+    margin: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease-in-out;
+    position: relative;
+}
+
+.crop-container img,
+.crop-container1 img,
+.crop-container2 img {
+    position: absolute;
+    top: -400px;
+    left: -300px;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    transform: scale(1);
+    /* Increase scale to achieve cropped effect */
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Apply hover effect on images within the crop containers */
+.crop-container:hover img,
+.crop-container1:hover img,
+.crop-container2:hover img {
+    transform: scale(1.5);
+    /* Slightly increase scale on hover */
+}
+
+/* Add scroll-based animation for the last three crop containers */
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(50%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply the animation to the last two crop containers */
+.crop-container1,
+.crop-container2 {
+    opacity: 0;
+    animation: slideIn 1s ease-out forwards;
+    animation-delay: 1s;
+}
+
+.twoimg {
+    position: relative;
+    display: inline-block;
+    /* Ensure that the container only takes up the necessary space */
+}
+
+.image1 {
+    display: block;
+    width: 500px;
+    /* Adjust width as needed */
+    height: 500px;
+    /* Adjust height as needed */
+}
+
+.image2 {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.image3 {
+    position: absolute;
+    top: 0;
+    right: 1;
+}
+
+.crp {
+    width: 500px;
+    /* Adjust width as needed */
+    height: 500px;
+    /* Adjust height as needed */
+    overflow: hidden;
+    /* Hide any overflow beyond the container */
+}
