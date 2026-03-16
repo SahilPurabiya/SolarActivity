@@ -1,92 +1,355 @@
-/* Apply common styles for all crop containers */
-.crop-container,
-.crop-container1,
-.crop-container2 {
-    width: 500px;
-    height: 500px;
+/* === Reset & Base === */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0b0d17;
+    color: #e0e0e0;
+    min-height: 100vh;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* === Header === */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 13, 23, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px 16px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, #ffa726, #ff7043);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* === Main layout === */
+main {
+    padding: 12px;
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* === Cards === */
+.card {
+    background: #141727;
+    border-radius: 12px;
     overflow: hidden;
-    border-radius: 10px;
-    margin: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    transition: box-shadow 0.3s ease-in-out;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.card h2 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #90a4ae;
+    padding: 10px 14px 6px;
+}
+
+/* All direct images in cards are fully responsive */
+.card > img,
+.card > a > img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* === Crop bottom credit bar from flare monitor === */
+.solar-image {
+    overflow: hidden;
+}
+
+.solar-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: -12%;
+}
+
+/* === Crop bottom credit bar from active regions === */
+.regions-image {
+    overflow: hidden;
+    background: white;
+}
+
+.regions-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: -9.0%;
+}
+
+/* === Overlay group (SDO + status badges) === */
+.overlay-group {
     position: relative;
 }
 
-.crop-container img,
-.crop-container1 img,
-.crop-container2 img {
+.overlay-group > img:first-child {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.overlay {
     position: absolute;
-    top: -400px;
-    left: -300px;
+    max-width: 45%;
+    height: auto;
+}
+
+.overlay-tr {
+    top: 6px;
+    right: 6px;
+}
+
+.overlay-br {
+    bottom: 6px;
+    right: 6px;
+}
+
+/* === IMD Satellite crop containers === */
+.crop-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.crop-container img {
+    position: absolute;
+    /* Scale and shift to crop the India region from the full-disk image */
+    top: -72%;
+    left: -52%;
     width: auto;
     height: auto;
     max-width: none;
     max-height: none;
-    transform: scale(1);
-    /* Increase scale to achieve cropped effect */
-    transition: transform 0.3s ease-in-out;
+    /* Use a scale relative to the container that keeps it looking right on all sizes */
+    transform-origin: top left;
 }
 
-/* Apply hover effect on images within the crop containers */
-.crop-container:hover img,
-.crop-container1:hover img,
-.crop-container2:hover img {
-    transform: scale(1.5);
-    /* Slightly increase scale on hover */
+/* === Iframe wrappers === */
+.iframe-wrap {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
 }
 
-/* Add scroll-based animation for the last three crop containers */
-@keyframes slideIn {
-    0% {
+.iframe-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.iframe-wide {
+    aspect-ratio: 2 / 1;
+}
+
+.iframe-weather-card {
+    aspect-ratio: unset;
+    height: 20vw;
+}
+
+/* === Meteogram — tall box with horizontal scroll === */
+.meteogram-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    height: 430px;
+}
+
+.meteogram-scroll iframe {
+    display: block;
+    width: 820px;
+    height: 100%;
+    border: none;
+}
+
+.iframe-tall {
+    aspect-ratio: 52 / 75;
+}
+
+.iframe-seeing {
+    aspect-ratio: unset;
+    height: 39vw;
+}
+
+/* === Links === */
+a {
+    text-decoration: none;
+}
+
+/* === Image Comparison Slider === */
+.compare {
+    position: relative;
+    overflow: hidden;
+    cursor: ew-resize;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.compare-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.compare-top {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 50% 0 0);
+}
+
+.compare-top .compare-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* === SOHO sunspot image scale === */
+.soho-img {
+    transform: scale(1.03);
+}
+
+.compare-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.compare-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    margin-left: -1px;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+.compare-knob {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.compare-label {
+    position: absolute;
+    bottom: 8px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 3px 8px;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+.compare-label-left {
+    left: 8px;
+}
+
+.compare-label-right {
+    right: 8px;
+}
+
+/* === Cropped comparison slider (IMD satellite India region) === */
+.compare-crop {
+    aspect-ratio: 1 / 1;
+}
+
+/* Bottom image: break out of normal flow, position to India crop */
+.compare-crop > .compare-img {
+    position: absolute;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    top: -72%;
+    left: -52%;
+}
+
+/* Top layer image: same crop offset so both align perfectly */
+.compare-crop .compare-top .compare-img {
+    position: absolute;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    object-fit: initial;
+    top: -72%;
+    left: -52%;
+}
+
+/* === Scroll-based animation on satellite sections === */
+@keyframes fadeUp {
+    from {
         opacity: 0;
-        transform: translateY(50%);
+        transform: translateY(24px);
     }
-
-    100% {
+    to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* Apply the animation to the last two crop containers */
-.crop-container1,
-.crop-container2 {
-    opacity: 0;
-    animation: slideIn 1s ease-out forwards;
-    animation-delay: 1s;
+.card {
+    animation: fadeUp 0.5s ease-out both;
 }
 
-.twoimg {
-    position: relative;
-    display: inline-block;
-    /* Ensure that the container only takes up the necessary space */
-}
+/* === Desktop: allow a bit more room === */
+@media (min-width: 640px) {
+    main {
+        padding: 20px;
+        gap: 18px;
+    }
 
-.image1 {
-    display: block;
-    width: 500px;
-    /* Adjust width as needed */
-    height: 500px;
-    /* Adjust height as needed */
-}
+    header h1 {
+        font-size: 1.5rem;
+    }
 
-.image2 {
-    position: absolute;
-    top: 0;
-    right: 0;
-}
-
-.image3 {
-    position: absolute;
-    top: 0;
-    right: 1;
-}
-
-.crp {
-    width: 500px;
-    /* Adjust width as needed */
-    height: 500px;
-    /* Adjust height as needed */
-    overflow: hidden;
-    /* Hide any overflow beyond the container */
+    .card h2 {
+        font-size: 0.85rem;
+        padding: 12px 16px 8px;
+    }
 }

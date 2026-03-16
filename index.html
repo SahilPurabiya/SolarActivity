@@ -1,88 +1,178 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>iSolarActivity</title>
     <link href="style.css" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
-    <script src="script/isolar.js"></script>
-    <h1 align="center">Solar Activity</h1>
+    <header>
+        <h1>Solar Activity</h1>
+    </header>
 
-    <img src="https://soho.nascom.nasa.gov/data/synoptic/sunspots_earth/mdi_sunspots_1024.jpg" height="500px"
-        width="500px"><br>
+    <main>
+        <!-- Sun Imagery — Comparison Slider -->
+        <section class="card">
+            <h2>SOHO Sunspots &harr; GONG H-Alpha</h2>
+            <div class="compare" data-compare>
+                <!-- Bottom layer: H-Alpha (right side, revealed) -->
+                <img class="compare-img" src="https://www.daystarfilters.com/latest_gong_color.jpg" alt="GONG H-Alpha">
+                <!-- Top layer: Sunspots (left side, clipped) -->
+                <div class="compare-top">
+                    <img class="compare-img soho-img" src="https://soho.nascom.nasa.gov/data/synoptic/sunspots_earth/mdi_sunspots_1024.jpg" alt="SOHO Sunspots">
+                </div>
+                <!-- Slider handle -->
+                <div class="compare-handle">
+                    <div class="compare-line"></div>
+                    <div class="compare-knob">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7 4L3 10L7 16" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13 4L17 10L13 16" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Labels -->
+                <span class="compare-label compare-label-left">SOHO</span>
+                <span class="compare-label compare-label-right">GONG</span>
+            </div>
+        </section>
 
-    <img src="https://www.daystarfilters.com/latest_gong_color.jpg" height="500px" width="500px"><br>
+        <section class="card">
+            <h2>SDO AIA 94&Aring;</h2>
+            <div class="overlay-group">
+                <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0094.jpg" alt="SDO AIA 94"
+                    loading="lazy">
+                <img src="https://www.sws.bom.gov.au/Images/Solar/Solar%20Conditions/X-Ray%20Flux/ico_xrayflux.gif"
+                    alt="X-Ray Flux" class="overlay overlay-tr" loading="lazy">
+                <img src="https://www.n3kl.org/sun/images/status.gif" alt="Solar Status" class="overlay overlay-br"
+                    loading="lazy">
+            </div>
+        </section>
 
-    <div class="twoimg">
-        <img src="https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0094.jpg" alt="Image" height="500px"
-            width="500px" class="image1"><br>
-        <img src="https://www.sws.bom.gov.au/Images/Solar/Solar%20Conditions/X-Ray%20Flux/ico_xrayflux.gif"
-            class="image2"><br>
-        <img src="https://www.n3kl.org/sun/images/status.gif" class="image3"><br>
-    </div><br>
+        <section class="card">
+            <h2>Flare Monitor (24h)</h2>
+            <div class="solar-image">
+                <img src="https://spaceweather.bradford.ac.uk/ASAP_latest/flaremonitor_24.png" alt="Flare Monitor"
+                    loading="lazy">
+            </div>
+        </section>
 
-    <img src="https://spaceweather.bradford.ac.uk/ASAP_latest/flaremonitor_24.png" alt="Image" height="500px"
-        width="500px"><br>
+        <section class="card">
+            <h2>Active Regions</h2>
+            <div class="regions-image">
+                <img src="https://www.raben.com/sites/default/files/solarmaps/currentActiveRegions.png"
+                    alt="Active Regions" loading="lazy">
+            </div>
+        </section>
 
-    <img src="https://www.raben.com/sites/default/files/solarmaps/currentActiveRegions.png" alt="Image" height="500px"
-        width="500px"><br>
+        <section class="card">
+            <h2>Space Weather Overview</h2>
+            <img src="https://services.swpc.noaa.gov/images/swx-overview-small.gif" alt="Space Weather Overview"
+                loading="lazy">
+        </section>
 
-    <img src="https://services.swpc.noaa.gov/images/swx-overview-small.gif" class="crp">
+        <!-- Satellite Weather -->
+        <section class="card">
+            <h2>IMD Satellite &mdash; Visible</h2>
+            <div class="crop-container">
+                <img src="https://mausam.imd.gov.in/Satellite/Converted/VIS.gif" alt="IMD Visible" loading="lazy">
+            </div>
+        </section>
 
-    <div class="crop-container">
-        <img src="https://mausam.imd.gov.in/Satellite/Converted/VIS.gif">
-    </div>
+        <section class="card">
+            <h2>IMD Infrared &harr; Water Vapour</h2>
+            <div class="compare compare-crop" data-compare>
+                <!-- Bottom layer: Water Vapour (right side) -->
+                <img class="compare-img" src="https://mausam.imd.gov.in/Satellite/Converted/WV.gif" alt="IMD Water Vapour">
+                <!-- Top layer: Infrared (left side, clipped) -->
+                <div class="compare-top">
+                    <img class="compare-img" src="https://mausam.imd.gov.in/Satellite/Converted/IR1.gif" alt="IMD Infrared">
+                </div>
+                <!-- Slider handle -->
+                <div class="compare-handle">
+                    <div class="compare-line"></div>
+                    <div class="compare-knob">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7 4L3 10L7 16" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13 4L17 10L13 16" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Labels -->
+                <span class="compare-label compare-label-left">Infrared</span>
+                <span class="compare-label compare-label-right">Water Vapour</span>
+            </div>
+        </section>
 
-    <div class="crop-container1">
-        <img src="https://mausam.imd.gov.in/Satellite/Converted/IR1.gif">
-    </div>
+        <!-- Weather -->
+        <section class="card">
+            <h2>Weather &mdash; Ahmedabad</h2>
+            <div class="iframe-wrap iframe-weather-card">
+                <iframe src="https://www.yr.no/en/content/2-1279233/card.html?mode=dark"
+                    title="Yr Weather Card"></iframe>
+            </div>
+        </section>
 
-    <div class="crop-container2">
-        <img src="https://mausam.imd.gov.in/Satellite/Converted/WV.gif">
-    </div>
+        <section class="card">
+            <h2>Meteogram</h2>
+            <div class="meteogram-scroll">
+                <iframe src="https://www.yr.no/en/content/2-1279233/meteogram.svg?mode=dark"
+                    title="Yr Meteogram"></iframe>
+            </div>
+        </section>
 
-    <div id="image-container"></div>
+        <section class="card">
+            <h2>Seeing Forecast</h2>
+            <div class="iframe-wrap iframe-seeing">
+                <iframe
+                    src="https://www.meteoblue.com/en/weather/widget/seeing/ahmedabad_india_1279233?geoloc=fixed&noground=0&noground=1"
+                    scrolling="NO" allowtransparency="true"
+                    sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox"
+                    title="Seeing Forecast"></iframe>
+            </div>
+            <!-- DO NOT REMOVE THIS LINK -->
+            <a href="https://www.meteoblue.com/en/weather/forecast/seeing/ahmedabad_india_1279233?utm_source=seeing_widget&utm_medium=linkus&utm_content=seeing&utm_campaign=Weather%2BWidget"
+                target="_blank" rel="noopener"></a>
+        </section>
 
-    <a target="blank" style="text-decoration:none;" href="https://moonphase.guide/">
-        <img src="https://moonphase.guide/module/MMnpqRDdFSXZkV2g3VE9QOUN0bVE2UWZpOHVML0N1MEc0YmRwUHNocGNGS0RTVXVjc1kzSEUrd0dTb1NjME40OEtrTGRsVnRtTjFvcmpNRVkwa2pmb3c9PQ.png"
-            height="500px" width="500px" />
-    </a></br>
+    </main>
 
-    <iframe src="https://www.yr.no/en/content/2-1279233/card.html?mode=dark" height="400" width="500"
-        title="Iframe Example"></iframe></br>
+    <script>
+    (function () {
+        document.querySelectorAll('[data-compare]').forEach(function (el) {
+            var top = el.querySelector('.compare-top');
+            var handle = el.querySelector('.compare-handle');
+            var dragging = false;
 
-    <iframe src="https://www.yr.no/en/content/2-1279233/meteogram.svg?mode=dark" height="400" width="800"></iframe><br>
+            function move(x) {
+                var rect = el.getBoundingClientRect();
+                var pct = ((x - rect.left) / rect.width) * 100;
+                pct = Math.max(0, Math.min(100, pct));
+                top.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
+                handle.style.left = pct + '%';
+            }
 
-    <iframe
-        src="https://www.meteoblue.com/en/weather/widget/seeing/ahmedabad_india_1279233?geoloc=fixed&noground=0&noground=1"
-        frameborder="0" scrolling="NO" allowtransparency="true"
-        sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox"
-        style="width: 520px; height: 753px"></iframe>
-    <div>
-        <!-- DO NOT REMOVE THIS LINK --><a
-            href="https://www.meteoblue.com/en/weather/forecast/seeing/ahmedabad_india_1279233?utm_source=seeing_widget&utm_medium=linkus&utm_content=seeing&utm_campaign=Weather%2BWidget"
-            target="_blank" rel="noopener"></a>
-    </div><br>
+            function setCenter() {
+                var rect = el.getBoundingClientRect();
+                move(rect.left + rect.width / 2);
+            }
 
-    <iframe
-        src="https://www.meteoblue.com/en/weather/maps/widget/ahmedabad_india_1279233?windAnimation=0&windAnimation=1&gust=0&gust=1&satellite=0&satellite=1&cloudsAndPrecipitation=0&cloudsAndPrecipitation=1&temperature=0&temperature=1&sunshine=0&sunshine=1&extremeForecastIndex=0&extremeForecastIndex=1&geoloc=fixed&tempunit=C&windunit=km%252Fh&lengthunit=metric&zoom=5&autowidth=manu"
-        frameborder="0" scrolling="NO" allowtransparency="true"
-        sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox"
-        style="width: 500px; height: 520px"></iframe>
-    <div>
-        <!-- DO NOT REMOVE THIS LINK --><a
-            href="https://www.meteoblue.com/en/weather/maps/ahmedabad_india_1279233?utm_source=map_widget&utm_medium=linkus&utm_content=map&utm_campaign=Weather%2BWidget"
-            target="_blank" rel="noopener"></a>
-    </div>
+            el.addEventListener('mousedown', function (e) { dragging = true; move(e.clientX); });
+            el.addEventListener('touchstart', function (e) { dragging = true; move(e.touches[0].clientX); }, { passive: true });
 
+            window.addEventListener('mousemove', function (e) { if (dragging) move(e.clientX); });
+            window.addEventListener('touchmove', function (e) { if (dragging) move(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('mouseup', function () { dragging = false; });
+            window.addEventListener('touchend', function () { dragging = false; });
 
-
-
-
+            setCenter();
+            window.addEventListener('resize', setCenter);
+        });
+    })();
+    </script>
 </body>
 
 </html>
