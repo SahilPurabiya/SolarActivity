@@ -63,6 +63,7 @@ main {
     letter-spacing: 0.06em;
     color: #90a4ae;
     padding: 10px 14px 6px;
+    text-align: center;
 }
 
 /* All direct images in cards are fully responsive */
@@ -101,6 +102,8 @@ main {
 /* === Overlay group (SDO + status badges) === */
 .overlay-group {
     position: relative;
+    aspect-ratio: 1 / 1;
+    background: #0b0d17;
 }
 
 .overlay-group > img:first-child {
@@ -135,15 +138,13 @@ main {
 
 .crop-container img {
     position: absolute;
-    /* Scale and shift to crop the India region from the full-disk image */
-    top: -72%;
-    left: -52%;
-    width: auto;
+    /* Scale up to ~230% of container then shift to crop the India region */
+    width: 230%;
     height: auto;
     max-width: none;
     max-height: none;
-    /* Use a scale relative to the container that keeps it looking right on all sizes */
-    transform-origin: top left;
+    top: -72%;
+    left: -52%;
 }
 
 /* === Iframe wrappers === */
@@ -165,7 +166,7 @@ main {
 
 .iframe-weather-card {
     aspect-ratio: unset;
-    height: 20vw;
+    height: 380px;
 }
 
 /* === Meteogram — tall box with horizontal scroll === */
@@ -189,7 +190,7 @@ main {
 
 .iframe-seeing {
     aspect-ratio: unset;
-    height: 39vw;
+    height: 670px;
 }
 
 /* === Links === */
@@ -301,7 +302,7 @@ a {
 /* Bottom image: break out of normal flow, position to India crop */
 .compare-crop > .compare-img {
     position: absolute;
-    width: auto;
+    width: 230%;
     height: auto;
     max-width: none;
     max-height: none;
@@ -312,7 +313,7 @@ a {
 /* Top layer image: same crop offset so both align perfectly */
 .compare-crop .compare-top .compare-img {
     position: absolute;
-    width: auto;
+    width: 230%;
     height: auto;
     max-width: none;
     max-height: none;
@@ -351,5 +352,9 @@ a {
     .card h2 {
         font-size: 0.85rem;
         padding: 12px 16px 8px;
+    }
+
+    .iframe-seeing {
+        height: 750px;
     }
 }
